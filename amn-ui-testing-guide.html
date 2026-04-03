@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMN 2.0 UI Regression Testing Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;900&display=swap');
+
+:root {
+  --header-blue: #022F5F;
+  --action-blue: #3B85CB;
+  --nav-bg: #F5F5F5;
+  --tile-white: #FFFFFF;
+  --outline-gray: #D9D9D9;
+  --hover-blue: #F0F7FE;
+  --alert-red: #A91313;
+  --alert-red-bg: #F0D5D5;
+  --disabled-gray: #979797;
+  --success-green: #1C752B;
+  --success-bg: #D4EDDA;
+  --warning-orange: #EC710C;
+  --warning-bg: #FFFBF3;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  color: #1a1a1a;
+  line-height: 1.6;
+  background: white;
+}
+
+@media print {
+  .page-break { page-break-before: always; }
+  body { font-size: 11pt; }
+  .no-print { display: none; }
+}
+
+/* Cover Page */
+.cover {
+  min-height: 100vh;
+  background: var(--header-blue);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: rgba(59, 133, 203, 0.15);
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -150px; left: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(59, 133, 203, 0.1);
+}
+.cover h1 {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  position: relative;
+}
+.cover .subtitle {
+  font-size: 24px;
+  font-weight: 300;
+  opacity: 0.85;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+.cover .meta {
+  font-size: 15px;
+  opacity: 0.6;
+  position: relative;
+}
+.cover .badge {
+  display: inline-block;
+  background: var(--action-blue);
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+/* Content */
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--header-blue);
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--action-blue);
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--header-blue);
+  margin-top: 36px;
+  margin-bottom: 12px;
+}
+
+h4 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #333;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+p, li { font-size: 15px; margin-bottom: 8px; }
+
+.intro-box {
+  background: var(--hover-blue);
+  border-left: 4px solid var(--action-blue);
+  padding: 20px 24px;
+  border-radius: 0 8px 8px 0;
+  margin: 24px 0;
+  font-size: 15px;
+}
+
+/* Issue Category Cards */
+.issue-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 24px 0;
+}
+@media print { .issue-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .issue-grid { grid-template-columns: 1fr; } }
+
+.issue-card {
+  border: 1px solid var(--outline-gray);
+  border-radius: 8px;
+  padding: 20px;
+  background: white;
+}
+.issue-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.issue-card .icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.icon-red { background: var(--alert-red-bg); color: var(--alert-red); }
+.icon-blue { background: #D6E9F8; color: var(--action-blue); }
+.icon-orange { background: #FFF3E0; color: var(--warning-orange); }
+.icon-green { background: var(--success-bg); color: var(--success-green); }
+.icon-gray { background: #EAEAEA; color: #555; }
+.icon-purple { background: #EDE7F6; color: #5E35B1; }
+
+.issue-card h4 { margin-top: 0; font-size: 16px; }
+.issue-card p { font-size: 13px; color: #555; margin-bottom: 4px; }
+.issue-card .count-badge {
+  font-size: 11px;
+  background: var(--alert-red-bg);
+  color: var(--alert-red);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Example blocks */
+.example {
+  border: 1px solid var(--outline-gray);
+  border-radius: 8px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+.example-header {
+  background: var(--nav-bg);
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.example-body {
+  padding: 16px;
+}
+
+/* Good/Bad comparison */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+.compare-good, .compare-bad {
+  border-radius: 8px;
+  padding: 16px;
+}
+.compare-good {
+  background: #f0faf2;
+  border: 1px solid #b8e6c0;
+}
+.compare-bad {
+  background: #fef2f2;
+  border: 1px solid #f0d5d5;
+}
+.compare-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.compare-good .compare-label { color: var(--success-green); }
+.compare-bad .compare-label { color: var(--alert-red); }
+
+/* Button examples */
+.btn-example {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: default;
+  margin: 4px 4px 4px 0;
+}
+.btn-primary { background: var(--action-blue); color: white; border: none; }
+.btn-secondary { background: white; color: var(--action-blue); border: 2px solid var(--action-blue); }
+.btn-urgent { background: var(--alert-red); color: white; border: none; }
+.btn-disabled { background: var(--disabled-gray); color: white; border: none; opacity: 0.7; }
+
+/* Alert examples */
+.alert-example {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.alert-error { background: var(--alert-red-bg); color: var(--alert-red); }
+.alert-warning { background: var(--warning-bg); border: 1px solid #FFE0B2; color: #8B5E14; }
+.alert-success { background: var(--success-bg); color: var(--success-green); }
+.alert-info { background: var(--hover-blue); border: 1px solid #B3D4F0; color: var(--action-blue); }
+
+/* Color swatches */
+.color-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.color-swatch {
+  text-align: center;
+}
+.swatch-circle {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  border: 1px solid #e0e0e0;
+}
+.swatch-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+}
+.swatch-hex {
+  font-size: 10px;
+  color: #999;
+}
+
+/* Checklist */
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+.checklist li {
+  padding: 8px 0 8px 32px;
+  position: relative;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+.checklist li::before {
+  content: '☐';
+  position: absolute;
+  left: 4px;
+  font-size: 18px;
+  color: var(--action-blue);
+}
+
+/* Portal section */
+.portal-section {
+  background: var(--nav-bg);
+  border-radius: 12px;
+  padding: 28px;
+  margin: 24px 0;
+}
+.portal-section h3 {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.portal-badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.portal-badge-guest { background: #E8F5E9; color: var(--success-green); }
+.portal-badge-individual { background: #E3F2FD; color: var(--action-blue); }
+.portal-badge-business { background: #FFF3E0; color: #E65100; }
+.portal-badge-suite { background: #EDE7F6; color: #5E35B1; }
+
+/* Stats bar */
+.stats-bar {
+  display: flex;
+  gap: 20px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+.stat {
+  background: white;
+  border: 1px solid var(--outline-gray);
+  border-radius: 8px;
+  padding: 16px 20px;
+  text-align: center;
+  flex: 1;
+  min-width: 120px;
+}
+.stat-number {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--header-blue);
+}
+.stat-label {
+  font-size: 12px;
+  color: #777;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Table example */
+.table-example {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.table-example th {
+  background: var(--header-blue);
+  color: white;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+.table-example td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+.table-example tr:nth-child(even) { background: #fafafa; }
+
+/* Tip callout */
+.tip {
+  background: #FFF8E1;
+  border-left: 4px solid var(--warning-orange);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.tip strong { color: var(--warning-orange); }
+
+.toc { margin: 20px 0; }
+.toc a {
+  display: block;
+  color: var(--action-blue);
+  text-decoration: none;
+  padding: 6px 0;
+  font-size: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.toc a:hover { color: var(--header-blue); }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="badge">INTERNAL DOCUMENT — ADOT MVD</div>
+  <h1>AMN 2.0<br>UI Regression<br>Testing Guide</h1>
+  <p class="subtitle">A practical, visual guide for ADOT MVD staff performing UI regression testing on the AZMVDNow.gov 2.0 upgrade.</p>
+  <p class="meta">
+    Prepared from the AMN Dashboard 2.0 Style Guide &amp; UI Testing Tracker<br>
+    April 2026 — For Distribution to Extended Testing Team
+  </p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="content page-break">
+  <h2>Table of Contents</h2>
+  <div class="toc">
+    <a href="#purpose">1. Purpose &amp; How to Use This Guide</a>
+    <a href="#design-system">2. Design System Quick Reference</a>
+    <a href="#common-issues">3. Most Common UI Issues (What to Look For)</a>
+    <a href="#buttons">4. Buttons — Correct Usage</a>
+    <a href="#alerts">5. Alerts — Types &amp; When They're Wrong</a>
+    <a href="#tables">6. Tables — Common Problems</a>
+    <a href="#forms">7. Forms, Text Fields &amp; Spacing</a>
+    <a href="#links-icons">8. Links &amp; Icons</a>
+    <a href="#mobile">9. Mobile-Specific Issues</a>
+    <a href="#guest">10. Testing Area: Guest Portal</a>
+    <a href="#individual">11. Testing Area: Individual Portal</a>
+    <a href="#business">12. Testing Area: Business Portal (Orgs)</a>
+    <a href="#suite">13. Testing Area: Business Suites</a>
+    <a href="#checklist">14. Quick Testing Checklist</a>
+  </div>
+</div>
+
+<!-- SECTION 1: PURPOSE -->
+<div class="content page-break" id="purpose">
+  <h2>1. Purpose &amp; How to Use This Guide</h2>
+  
+  <div class="intro-box">
+    You don't need to be a designer or UX expert to spot UI problems. This guide shows you exactly what to look for on every page. If something looks "off" compared to what's described here — flag it.
+  </div>
+
+  <p>The AZMVDNow.gov platform is being upgraded to a new 2.0 UI design system. Our internal QA team has already found <strong>200+ UI issues</strong> across the Guest, Individual, Business, and Business Suite portals. You are being brought in as an extra layer of testing to catch anything we may have missed.</p>
+  
+  <h3>Your Job</h3>
+  <p>Navigate through each page in your assigned portal area and check for visual inconsistencies with the new design. You are looking at the <em>look and feel</em> of the pages — not the functional/workflow behavior.</p>
+
+  <h3>How to Report Issues</h3>
+  <p>When you find something that looks wrong, document it with a screenshot and a brief description of what you see vs. what you expected. Note the page name and the portal area.</p>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-number">364</div>
+      <div class="stat-label">Test Cases Tracked</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">200+</div>
+      <div class="stat-label">Issues Found So Far</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Portal Areas</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Issue Categories</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: DESIGN SYSTEM -->
+<div class="content page-break" id="design-system">
+  <h2>2. Design System Quick Reference</h2>
+  <p>These are the core visual building blocks of the AMN 2.0 design. Memorize these colors and button styles — you'll be checking every page against them.</p>
+
+  <h3>Core Colors</h3>
+  <div class="color-row">
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #022F5F;"></div>
+      <div class="swatch-label">Header</div>
+      <div class="swatch-hex">#022F5F</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #F5F5F5;"></div>
+      <div class="swatch-label">Nav / Page BG</div>
+      <div class="swatch-hex">#F5F5F5</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #3B85CB;"></div>
+      <div class="swatch-label">Action Blue</div>
+      <div class="swatch-hex">#3B85CB</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #FFFFFF; border: 2px solid #D9D9D9;"></div>
+      <div class="swatch-label">Tile</div>
+      <div class="swatch-hex">#FFFFFF</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #D9D9D9;"></div>
+      <div class="swatch-label">Outline</div>
+      <div class="swatch-hex">#D9D9D9</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #F0F7FE;"></div>
+      <div class="swatch-label">Hover</div>
+      <div class="swatch-hex">#F0F7FE</div>
+    </div>
+  </div>
+  <div class="color-row">
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #A91313;"></div>
+      <div class="swatch-label">Alert Red</div>
+      <div class="swatch-hex">#A91313</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #F0D5D5;"></div>
+      <div class="swatch-label">Alert Red BG</div>
+      <div class="swatch-hex">#F0D5D5</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #1C752B;"></div>
+      <div class="swatch-label">Success</div>
+      <div class="swatch-hex">#1C752B</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #EC710C;"></div>
+      <div class="swatch-label">Warning</div>
+      <div class="swatch-hex">#EC710C</div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-circle" style="background: #979797;"></div>
+      <div class="swatch-label">Disabled</div>
+      <div class="swatch-hex">#979797</div>
+    </div>
+  </div>
+
+  <h3>Button Types</h3>
+  <p>There are four button types in the system. Each has a specific purpose:</p>
+  <div style="margin: 16px 0;">
+    <span class="btn-example btn-primary">Primary Action</span>
+    <span class="btn-example btn-secondary">Secondary Action</span>
+    <span class="btn-example btn-urgent">Urgent / Destructive</span>
+    <span class="btn-example btn-disabled">Disabled State</span>
+  </div>
+  <p><strong>Primary (Blue filled)</strong> = The main action on the page (e.g., "Continue", "Submit", "Renew")<br>
+  <strong>Secondary (Blue outline)</strong> = Alternative actions (e.g., "Cancel", "Back")<br>
+  <strong>Urgent (Red filled)</strong> = Destructive or alert actions (e.g., "Disable Account")<br>
+  <strong>Disabled (Gray)</strong> = Button is inactive until conditions are met</p>
+</div>
+
+<!-- SECTION 3: COMMON ISSUES -->
+<div class="content page-break" id="common-issues">
+  <h2>3. Most Common UI Issues</h2>
+  <p>Based on our testing so far, here are the <strong>12 most frequently found issue types</strong>. These are what you should be scanning for on every page:</p>
+
+  <div class="issue-grid">
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-blue">🔘</div>
+        <div>
+          <h4>Wrong Button Type</h4>
+          <span class="count-badge">Most Common</span>
+        </div>
+      </div>
+      <p>Buttons in tables should be <strong>Primary (blue filled)</strong>. We've found many pages where table action buttons are secondary or missing outlines entirely.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-orange">↔️</div>
+        <div><h4>Spacing &amp; Padding</h4></div>
+      </div>
+      <p>Missing padding between buttons, too much space between form elements, uneven spacing between sections, or containers missing bottom padding.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-red">⚠️</div>
+        <div><h4>Wrong Alert Type</h4></div>
+      </div>
+      <p>Error alerts shown as success alerts, MAX alerts used instead of standard AMN alerts, alert header text too large, or close icon the wrong color (should be gray).</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-gray">📦</div>
+        <div><h4>Form Container Misuse</h4></div>
+      </div>
+      <p>Some pages have form containers where they shouldn't (needs removal), or are missing form containers where they should be.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-purple">📐</div>
+        <div><h4>Alignment Issues</h4></div>
+      </div>
+      <p>Icons not centered in table columns, buttons misaligned, text not properly left-aligned under containers, or radio buttons not aligned with labels.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-blue">🔗</div>
+        <div><h4>Link Styling</h4></div>
+      </div>
+      <p>Links that should be "stand-alone" (on their own line, underlined) appearing as "in-line" text within paragraphs instead.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-orange">🔡</div>
+        <div><h4>Font &amp; Text Size</h4></div>
+      </div>
+      <p>Text displaying too large or too small compared to the style guide. Checkbox text smaller than page text. Inconsistent heading sizes.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-green">📅</div>
+        <div><h4>Calendar Picker Icon</h4></div>
+      </div>
+      <p>The calendar date picker button should use the correct "Action Blue" (#3B85CB). Many pages have it in the wrong shade of blue.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-gray">🖼️</div>
+        <div><h4>Icon Problems</h4></div>
+      </div>
+      <p>Icons not centered within table columns, strikethrough lines appearing through icons (trash can, close), or icons showing as descriptive text instead.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-red">📋</div>
+        <div><h4>Table Issues</h4></div>
+      </div>
+      <p>Broken table layouts, missing column headers, download buttons missing text labels next to icons, or tables inside form containers when they shouldn't be.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-purple">🔴</div>
+        <div><h4>Old UI Components</h4></div>
+      </div>
+      <p>Components still showing 1.0 (old) styling instead of 2.0. Notes, alerts, buttons, or entire page sections that haven't been updated yet.</p>
+    </div>
+
+    <div class="issue-card">
+      <div class="card-header">
+        <div class="icon icon-blue">⬜</div>
+        <div><h4>Disabled State Logic</h4></div>
+      </div>
+      <p>Buttons that should be disabled until required fields are filled remain active. Or buttons that shouldn't be disabled starting in a disabled state.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: BUTTONS -->
+<div class="content page-break" id="buttons">
+  <h2>4. Buttons — What to Look For</h2>
+  
+  <h3>Buttons in Tables</h3>
+  <p>This is the #1 most common issue we've found. Action buttons inside data tables should always be <strong>Primary blue buttons</strong>, not text links or outline buttons.</p>
+  
+  <div class="compare">
+    <div class="compare-good">
+      <div class="compare-label">✅ Correct</div>
+      <table class="table-example">
+        <tr><th>Name</th><th>Status</th><th>Action</th></tr>
+        <tr><td>John Doe</td><td>Active</td><td><span class="btn-example btn-primary" style="padding: 4px 12px; font-size: 12px;">Select</span></td></tr>
+      </table>
+      <p style="font-size: 12px; color: #555;">Button is blue filled (Primary) and centered in the column</p>
+    </div>
+    <div class="compare-bad">
+      <div class="compare-label">❌ Incorrect</div>
+      <table class="table-example">
+        <tr><th>Name</th><th>Status</th><th>Action</th></tr>
+        <tr><td>John Doe</td><td>Active</td><td><span style="color: var(--action-blue); text-decoration: underline; font-size: 13px;">Select</span></td></tr>
+      </table>
+      <p style="font-size: 12px; color: #555;">Action is a plain text link instead of a button</p>
+    </div>
+  </div>
+
+  <h3>Button Placement</h3>
+  <p>Primary actions (Continue, Submit) go on the <strong>right</strong>. Secondary actions (Cancel, Back) go on the <strong>left</strong>. There should always be spacing between buttons.</p>
+  
+  <div class="compare">
+    <div class="compare-good">
+      <div class="compare-label">✅ Correct</div>
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <span class="btn-example btn-secondary" style="font-size: 12px;">Cancel</span>
+        <span class="btn-example btn-primary" style="font-size: 12px;">Continue</span>
+      </div>
+    </div>
+    <div class="compare-bad">
+      <div class="compare-label">❌ Incorrect</div>
+      <div style="display: flex; gap: 0px;">
+        <span class="btn-example btn-secondary" style="font-size: 12px;">Cancel</span>
+        <span class="btn-example btn-primary" style="font-size: 12px;">Continue</span>
+      </div>
+      <p style="font-size: 12px; color: #555; margin-top: 4px;">No padding between the buttons</p>
+    </div>
+  </div>
+
+  <h3>Destructive Actions</h3>
+  <p>Buttons like "Disable Account" or "Delete" should use the <strong>Urgent (red)</strong> button style, not a primary blue button.</p>
+</div>
+
+<!-- SECTION 5: ALERTS -->
+<div class="content page-break" id="alerts">
+  <h2>5. Alerts — Types &amp; When They're Wrong</h2>
+  <p>There are four standard alert types plus homepage/MAX alerts. Each has a specific color and icon. Using the wrong one is a UI bug.</p>
+
+  <div class="alert-example alert-error">
+    <span>🔴</span>
+    <div><strong>Error Alert</strong> — Red background (#F0D5D5). Used when an action failed or there's a blocking problem. Close icon should be <strong>gray</strong>, not blue.</div>
+  </div>
+  <div class="alert-example alert-warning">
+    <span>🟠</span>
+    <div><strong>Warning Alert</strong> — Yellow/orange background (#FFFBF3). Used for caution or advisory messages. Should be yellow — if you see a white or gray warning, flag it.</div>
+  </div>
+  <div class="alert-example alert-success">
+    <span>🟢</span>
+    <div><strong>Success Alert</strong> — Green background (#D4EDDA). Used for confirmations. Should be left-aligned above the form container. If it's a toast/popup, flag it.</div>
+  </div>
+  <div class="alert-example alert-info">
+    <span>🔵</span>
+    <div><strong>Informational Alert (Notes)</strong> — Blue background (#F0F7FE). Used for helpful information, tips, and notes on pages. The info icon should be Action Blue (#3B85CB).</div>
+  </div>
+
+  <div class="tip">
+    <strong>Common alert issue:</strong> The header text inside MAX-style alerts (those with a dark header bar) is often too large. The close "X" icon in alerts should be <strong>gray</strong>, not the blue action color. These two issues have been flagged on dozens of pages.
+  </div>
+</div>
+
+<!-- SECTION 6: TABLES -->
+<div class="content page-break" id="tables">
+  <h2>6. Tables — Common Problems</h2>
+
+  <h3>What Correct Tables Look Like</h3>
+  <p>Tables should have a dark blue (#022F5F) header row, light alternating row backgrounds, and properly centered content where appropriate. Download/action icons and buttons in tables need to be centered in their columns.</p>
+  
+  <table class="table-example" style="max-width: 600px;">
+    <tr><th>Vehicle</th><th>Plate</th><th>Expiration</th><th style="text-align: center;">Action</th></tr>
+    <tr><td>2020 Honda Civic</td><td>ABC1234</td><td>12/2026</td><td style="text-align: center;"><span class="btn-example btn-primary" style="padding: 4px 12px; font-size: 12px;">Renew</span></td></tr>
+    <tr><td>2019 Ford F-150</td><td>XYZ5678</td><td>06/2026</td><td style="text-align: center;"><span class="btn-example btn-primary" style="padding: 4px 12px; font-size: 12px;">Renew</span></td></tr>
+  </table>
+
+  <h3>Things to Flag in Tables</h3>
+  <ul>
+    <li>Download icons without text labels next to them (should say "Download")</li>
+    <li>Icons or buttons not centered in their column</li>
+    <li>Tables placed inside a form container when they shouldn't be</li>
+    <li>Broken table layouts (columns overlapping or misaligned)</li>
+    <li>"Add" links above tables should use an underline with a "+" icon</li>
+    <li>Action column using text links instead of proper buttons</li>
+  </ul>
+</div>
+
+<!-- SECTION 7: FORMS -->
+<div class="content page-break" id="forms">
+  <h2>7. Forms, Text Fields &amp; Spacing</h2>
+
+  <h3>Form Containers</h3>
+  <p>Form containers are the white, bordered boxes that group related form fields. The design system specifies exactly when they should and shouldn't be used. If you see a form sitting directly on the page background without a container (or one with a container that looks unnecessary), note it.</p>
+
+  <h3>Text Field Issues</h3>
+  <ul>
+    <li><strong>Placeholder text</strong>: Empty text fields should have grayed-out placeholder text (e.g., "mm/dd/yyyy" for dates)</li>
+    <li><strong>Dropdown defaults</strong>: Placeholder text in unselected dropdowns should be grayed out</li>
+    <li><strong>Field sizes</strong>: Email and phone fields should be properly sized even when empty</li>
+    <li><strong>Radio button text</strong>: When a radio button is selected, the label text should stay the same color — it should not change</li>
+    <li><strong>Checkbox text</strong>: Font size for checkbox labels should match the surrounding page text</li>
+  </ul>
+
+  <h3>Spacing Rules</h3>
+  <div class="tip">
+    <strong>Key spacing check:</strong> Look for consistent gaps between sections, form fields, and containers. Uneven spacing (e.g., big gap above a section but tiny gap below) is a bug. Also check that dividers/lines between vehicle cards or list items only appear <em>between</em> items — not on the outsides.
+  </div>
+</div>
+
+<!-- SECTION 8: LINKS & ICONS -->
+<div class="content page-break" id="links-icons">
+  <h2>8. Links &amp; Icons</h2>
+
+  <h3>Stand-Alone vs In-Line Links</h3>
+  <p>The style guide distinguishes between two link types. Getting this wrong has been a recurring issue.</p>
+  
+  <div class="compare">
+    <div class="compare-good">
+      <div class="compare-label">Stand-alone Link</div>
+      <p style="font-size: 14px;"><a href="#" style="color: var(--action-blue); text-decoration: underline;">Change Your Address →</a></p>
+      <p style="font-size: 11px; color: #777;">Appears on its own line, underlined, with clear visual separation</p>
+    </div>
+    <div class="compare-bad">
+      <div class="compare-label">In-Line Link (within text)</div>
+      <p style="font-size: 14px;">Please visit <a href="#" style="color: var(--action-blue);">our FAQ page</a> for more details about this service.</p>
+      <p style="font-size: 11px; color: #777;">Embedded within a paragraph or sentence</p>
+    </div>
+  </div>
+  <p>If you see a link like "Read More", "Forgot Password?", or "How to Transfer a Title Online" appearing inline within a sentence when it should have its own line and space — flag it.</p>
+
+  <h3>Icon Checks</h3>
+  <ul>
+    <li>Icons in table columns should be <strong>centered</strong> horizontally within the column</li>
+    <li>Trash/delete icons should NOT have a line through them</li>
+    <li>If an icon is missing and you see descriptive text like "visibility" or "download" in its place, the icon font hasn't loaded — flag it</li>
+    <li>The search magnifying glass icon should have proper padding around it</li>
+  </ul>
+</div>
+
+<!-- SECTION 9: MOBILE -->
+<div class="content page-break" id="mobile">
+  <h2>9. Mobile-Specific Issues</h2>
+  <p>If you are testing on mobile (or a mobile viewport), pay extra attention to these patterns:</p>
+  <ul>
+    <li><strong>Button stacking</strong>: On narrow screens, buttons should stack vertically with the Primary button on top</li>
+    <li><strong>Button widths</strong>: Stacked buttons should be the same width</li>
+    <li><strong>Spacing between buttons</strong>: There should be a gap between stacked buttons</li>
+    <li><strong>Text wrapping</strong>: If the Submit button text and a text field are on the same row and they don't fit, the Submit button should move below</li>
+    <li><strong>Close icon spacing</strong>: On mobile modals, there should be enough space between the title and the close (X) icon</li>
+    <li><strong>Checkbox/radio layout</strong>: If a checkbox label and an info icon are side by side and wrapping awkwardly, they may need to stack</li>
+  </ul>
+</div>
+
+<!-- SECTION 10: GUEST PORTAL -->
+<div class="content page-break" id="guest">
+  <h2>10. Testing Area: Guest Portal</h2>
+  
+  <div class="portal-section">
+    <h3><span class="portal-badge portal-badge-guest">GUEST</span> Guest Portal Overview</h3>
+    <p>The Guest Portal is the public-facing entry point where users can access services without logging in. Key flows include registration renewal, voter registration, appointment scheduling, and account activation.</p>
+  </div>
+
+  <h3>Top Issues Found in Guest Portal</h3>
+  <ul>
+    <li><strong>Activate Your Account page</strong>: Primary button in form container should be on the right side, not the left. Video panel may be missing in the right sidebar.</li>
+    <li><strong>Express Services - Vehicle Payment Summary</strong>: Confirmation text above buttons should match the gray text color above it. Check if "This is not me" button should be an orange alert button.</li>
+    <li><strong>Registration Renewal flow</strong>: Video header should be left-aligned with the video and should describe the video content. Button in table should be primary blue.</li>
+    <li><strong>I Forgot My Password page</strong>: Primary button in form container should be on the right. On mobile, check alignment of the Continue button.</li>
+    <li><strong>OHV Education Course</strong>: Single-line text not vertically centered in container. Confirmation alert not horizontally centered.</li>
+    <li><strong>Incident Report</strong>: Upload document icon and text appear misaligned. Add spacing between top form container and the title below.</li>
+    <li><strong>Voter Registration (Mobile)</strong>: Check if Military Address checkbox and info icon need to stack. Buttons may need reordering with primary on top. Buttons should be same width.</li>
+    <li><strong>Sign-in and Recovery</strong>: Check that icon fonts have loaded — you should see actual icons, not text descriptions.</li>
+  </ul>
+</div>
+
+<!-- SECTION 11: INDIVIDUAL PORTAL -->
+<div class="content page-break" id="individual">
+  <h2>11. Testing Area: Individual Portal</h2>
+  
+  <div class="portal-section">
+    <h3><span class="portal-badge portal-badge-individual">INDIVIDUAL</span> Individual Portal Overview</h3>
+    <p>This is the largest testing area — the logged-in portal for individual customers. It covers vehicle registrations, driver licenses, titles, payments, security settings, and all account management functions.</p>
+  </div>
+
+  <h3>Top Issues Found in Individual Portal</h3>
+  <ul>
+    <li><strong>Renew Registration (all flows)</strong>: "Renew Now" button color should be #A91313. Dividers should only appear between vehicle cards, not on the outside edges. Alerts should be "informational" not "success" type. "Read More" should be a stand-alone link.</li>
+    <li><strong>Checkout process</strong>: Review Items title breaks up table rows. Trash icon not centered with line through it. Download icons not centered. Organ/Tissue Donor link should be stand-alone.</li>
+    <li><strong>Manage Payment Accounts</strong>: "Primary" account type tag should be an oval pill with Title Case. "Add Account" button missing blue outline.</li>
+    <li><strong>Fleet Management</strong>: Missing outline around buttons attached to table. Filter History button not connected to table.</li>
+    <li><strong>Title Tab pages</strong>: Buttons in table should be primary blue. "How to Transfer a Title Online" should link to another page. Video not loading on some screens.</li>
+    <li><strong>My Documents</strong>: Missing outline around "Upload Document" button. Download icons should be centered.</li>
+    <li><strong>Change Mailing Address</strong>: Warning alert should be yellow. "Next" button should be disabled until required fields are filled. Confirmation should be a success alert, not a modal.</li>
+    <li><strong>Security Center - Disable Account</strong>: "Disable Account" button should be red per the style guide.</li>
+    <li><strong>Compliance Issues</strong>: Navigation category headers should be semi-bolded. Page links should be left-aligned under category headers.</li>
+    <li><strong>Dashboard</strong>: Customer Funds "learn more" has too much padding on top of the alert bubble.</li>
+    <li><strong>Sold Notice / Submit Sold Notice</strong>: Vehicle card UI breaks with vertical padding issues between content sections.</li>
+  </ul>
+</div>
+
+<!-- SECTION 12: BUSINESS PORTAL -->
+<div class="content page-break" id="business">
+  <h2>12. Testing Area: Business Portal (Orgs)</h2>
+  
+  <div class="portal-section">
+    <h3><span class="portal-badge portal-badge-business">BUSINESS</span> Business Portal Overview</h3>
+    <p>The Business (Org) Portal is for business users managing fleet vehicles, permits, reports, and business-level transactions.</p>
+  </div>
+
+  <h3>Top Issues Found in Business Portal</h3>
+  <ul>
+    <li><strong>Specialty Plate</strong>: Uneven spacing between paragraphs on plate description modal. Explanation text field too large in height.</li>
+    <li><strong>Plate Replacement</strong>: Text fields are disabled after a user searches — they should stay active. This is a functional-UI issue.</li>
+    <li><strong>Cart Page</strong>: Header displays under the table header — should display above the table.</li>
+    <li><strong>Change Address</strong>: Spacing cleanup needed under alert in the card.</li>
+    <li><strong>Registration Refund</strong>: Duplicate text displaying next to buttons. Secondary button text needs update.</li>
+    <li><strong>Title Information</strong>: Text inside alerts displaying too large — needs to match style guide specifications.</li>
+    <li><strong>Incident Report (Business)</strong>: Inconsistent subheadings. Components still in old 1.0 styling. Remove unnecessary cancel button.</li>
+    <li><strong>Trip Authorization</strong>: Page heading not displaying the right service name. Tabs breaking on page.</li>
+    <li><strong>Dealer Licensing</strong>: Text displaying larger than defined in style guide.</li>
+    <li><strong>Add Funds / Refund / Account Change History</strong>: Components still in old styling — need 2.0 update.</li>
+    <li><strong>Prepaid Voucher</strong>: Padding needed above button in card. Layout issues, heading text larger than paragraph text.</li>
+  </ul>
+</div>
+
+<!-- SECTION 13: BUSINESS SUITE -->
+<div class="content page-break" id="suite">
+  <h2>13. Testing Area: Business Suites</h2>
+  
+  <div class="portal-section">
+    <h3><span class="portal-badge portal-badge-suite">SUITE</span> Business Suite Overview</h3>
+    <p>Business Suites include Dealer Services, Financial Services, Abandoned Vehicle Services, Mobile Home, Driving School, TeleMVD, Service Kiosk, and Insurance Services. These are specialized portals for different business types.</p>
+  </div>
+
+  <h3>Top Issues Found in Business Suites</h3>
+  <ul>
+    <li><strong>Dealer Services (global)</strong>: Calendar picker button wrong shade of blue across the platform — should match Action Blue (#3B85CB). Form containers need to be removed from many pages (Duplicate Title, Insurance Verification, Void TRP, etc.).</li>
+    <li><strong>Financial Services</strong>: Action column table buttons should be primary. Note styling needs updating. Release ELT Lien has no padding between buttons.</li>
+    <li><strong>Abandoned Vehicle Services</strong>: Alert header text too large and close icon should be gray (found across multiple pages). Padding needed around search icon. Tables should be removed from form containers. Checkboxes should be centered in table columns.</li>
+    <li><strong>Mobile Home</strong>: Error icon overlaps with date. Close icon should be centered in column. Download button missing text next to icon. Radio buttons too large compared to font size.</li>
+    <li><strong>Driving School Services</strong>: Spacing issues. Print link styling. Button padding bug.</li>
+    <li><strong>TeleMVD</strong>: Button alignment issues reported on many pages (camera setup, audio setup, scanner setup, etc.) — some may be screenshot artifacts, verify manually.</li>
+    <li><strong>Insurance Services</strong>: Formatting issues on Driver License MVR. Add text to icon action links across activity reports.</li>
+    <li><strong>Service Kiosk</strong>: Padding and spacing issues. Button fixes needed on Print Document Test page.</li>
+    <li><strong>Manage Suite/Business Users (all suites)</strong>: Navigation link says "Manage Suite Users" but page title says "Manage Business Users" — inconsistent naming.</li>
+  </ul>
+</div>
+
+<!-- SECTION 14: CHECKLIST -->
+<div class="content page-break" id="checklist">
+  <h2>14. Quick Testing Checklist</h2>
+  <p>Use this checklist on <strong>every page</strong> you test. Run through it quickly as a mental scan:</p>
+
+  <h3>Page-Level Checks</h3>
+  <ul class="checklist">
+    <li>Page heading matches the service name correctly (no typos, correct capitalization)</li>
+    <li>Navigation breadcrumb/tabs match the page you're on</li>
+    <li>The page title in the nav matches the heading on the page itself</li>
+    <li>Overall layout has no floating/orphaned text in the middle of the page</li>
+    <li>All sections have consistent vertical spacing between them</li>
+  </ul>
+
+  <h3>Button Checks</h3>
+  <ul class="checklist">
+    <li>Table action buttons are Primary (blue filled), not text links</li>
+    <li>Primary button is on the right, Secondary on the left</li>
+    <li>Buttons have proper spacing between them (no touching)</li>
+    <li>Disabled buttons are gray when fields aren't filled</li>
+    <li>"Disable Account" or destructive buttons are red, not blue</li>
+  </ul>
+
+  <h3>Alert Checks</h3>
+  <ul class="checklist">
+    <li>Error alerts are red, warning alerts are yellow, success alerts are green</li>
+    <li>Alert header text is not oversized compared to body text</li>
+    <li>Close (X) icon in alerts is gray, not blue</li>
+    <li>Success alerts are left-aligned above forms, not floating toasts</li>
+  </ul>
+
+  <h3>Table &amp; Form Checks</h3>
+  <ul class="checklist">
+    <li>Icons and buttons are centered in their table columns</li>
+    <li>Download buttons have text labels next to the icon</li>
+    <li>Form containers are used consistently (present where needed, absent where not)</li>
+    <li>Placeholder text in empty fields is visible and grayed out</li>
+    <li>Dropdown arrow has proper padding on the right side</li>
+  </ul>
+
+  <h3>Typography &amp; Links</h3>
+  <ul class="checklist">
+    <li>Font sizes are consistent on the page (no random size changes)</li>
+    <li>Important links are stand-alone (own line), not buried in paragraphs</li>
+    <li>Dividers only appear between items, not on outer edges</li>
+    <li>Calendar picker icons are the correct blue (#3B85CB)</li>
+    <li>No icons showing as text descriptions (icon font loaded correctly)</li>
+  </ul>
+
+  <h3>Mobile-Only Checks</h3>
+  <ul class="checklist">
+    <li>Buttons stack vertically with primary on top</li>
+    <li>Stacked buttons are the same width</li>
+    <li>Spacing exists between stacked buttons</li>
+    <li>No horizontal scrolling required</li>
+    <li>Touch targets are large enough to tap</li>
+  </ul>
+</div>
+
+<!-- FOOTER -->
+<div class="content" style="border-top: 2px solid var(--outline-gray); padding-top: 24px; margin-top: 40px;">
+  <p style="font-size: 13px; color: #999;">
+    <strong>Reference Materials:</strong><br>
+    Design Guidelines: <a href="https://www.figma.com/design/WijRZfaaLC4iyOrLHLZ86k/AMN-Dashboard-2.0-Style-Guide" style="color: var(--action-blue);">AMN Dashboard 2.0 Style Guide (Figma)</a><br>
+    Testing Screenshots: <a href="https://www.figma.com/design/mTBZxlXz8vxolEHAD6SykU/AMN-UI-Testing" style="color: var(--action-blue);">AMN UI Testing (Figma)</a><br>
+    Issue Tracker: AMN_2_0_UI_Testing.xlsx (shared spreadsheet)
+  </p>
+  <p style="font-size: 12px; color: #bbb; margin-top: 16px;">ADOT MVD — AZMVDNow.gov UI 2.0 Regression Testing — Confidential Internal Document</p>
+</div>
+
+</body>
+</html>
