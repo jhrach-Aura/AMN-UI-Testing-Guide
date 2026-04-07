@@ -252,6 +252,20 @@ p, li { font-size: 15px; margin-bottom: 8px; }
 .btn-secondary { background: white; color: var(--action-blue); border: 2px solid var(--action-blue); }
 .btn-urgent { background: var(--alert-red); color: white; border: none; }
 .btn-disabled { background: var(--disabled-gray); color: white; border: none; opacity: 0.7; }
+/* Table buttons have a pill shape per the style guide (corner-radius: 25, height: 37px) */
+.btn-table {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 25px;
+  font-family: 'Inter', 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: default;
+  height: 37px;
+  line-height: 23px;
+}
+.btn-table-primary { background: #0088D1; color: white; border: none; }
+.btn-table-disabled { background: var(--disabled-gray); color: #D9D9D9; border: none; }
 
 /* Alert examples */
 .alert-example {
@@ -430,16 +444,15 @@ p, li { font-size: 15px; margin-bottom: 8px; }
     <a href="#design-system">2. Design System Quick Reference</a>
     <a href="#common-issues">3. Most Common UI Issues (What to Look For)</a>
     <a href="#buttons">4. Buttons — Correct Usage</a>
-    <a href="#alerts">5. Alerts — Types &amp; When They're Wrong</a>
-    <a href="#tables">6. Tables — Common Problems</a>
-    <a href="#forms">7. Forms, Text Fields &amp; Spacing</a>
-    <a href="#links-icons">8. Links &amp; Icons</a>
-    <a href="#mobile">9. Mobile-Specific Issues</a>
-    <a href="#guest">10. Testing Area: Guest Portal</a>
-    <a href="#individual">11. Testing Area: Individual Portal</a>
-    <a href="#business">12. Testing Area: Business Portal (Orgs)</a>
-    <a href="#suite">13. Testing Area: Business Suites</a>
-    <a href="#checklist">14. Quick Testing Checklist</a>
+    <a href="#tables">5. Tables — Common Problems</a>
+    <a href="#forms">6. Forms, Text Fields &amp; Spacing</a>
+    <a href="#links-icons">7. Links &amp; Icons</a>
+    <a href="#mobile">8. Mobile-Specific Issues</a>
+    <a href="#guest">9. Testing Area: Guest Portal</a>
+    <a href="#individual">10. Testing Area: Individual Portal</a>
+    <a href="#business">11. Testing Area: Business Portal (Orgs)</a>
+    <a href="#suite">12. Testing Area: Business Suites</a>
+    <a href="#checklist">13. Quick Testing Checklist</a>
   </div>
 </div>
 
@@ -473,7 +486,7 @@ p, li { font-size: 15px; margin-bottom: 8px; }
       <div class="stat-label">Portal Areas</div>
     </div>
     <div class="stat">
-      <div class="stat-number">12</div>
+      <div class="stat-number">11</div>
       <div class="stat-label">Issue Categories</div>
     </div>
   </div>
@@ -562,7 +575,7 @@ p, li { font-size: 15px; margin-bottom: 8px; }
 <!-- SECTION 3: COMMON ISSUES -->
 <div class="content page-break" id="common-issues">
   <h2>3. Most Common UI Issues</h2>
-  <p>Based on our testing so far, here are the <strong>12 most frequently found issue types</strong>. These are what you should be scanning for on every page:</p>
+  <p>Based on our testing so far, here are the <strong>11 most frequently found issue types</strong>. These are what you should be scanning for on every page:</p>
 
   <div class="issue-grid">
     <div class="issue-card">
@@ -573,7 +586,7 @@ p, li { font-size: 15px; margin-bottom: 8px; }
           <span class="count-badge">Most Common</span>
         </div>
       </div>
-      <p>Buttons in tables should be <strong>Primary (blue filled)</strong>. We've found many pages where table action buttons are secondary or missing outlines entirely.</p>
+      <p>Buttons in tables should be <strong>pill-shaped Primary buttons</strong> (#0088D1, border-radius: 25). We've found many pages where table action buttons are text links, square-cornered, or missing entirely.</p>
     </div>
 
     <div class="issue-card">
@@ -613,7 +626,7 @@ p, li { font-size: 15px; margin-bottom: 8px; }
         <div class="icon icon-blue">🔗</div>
         <div><h4>Link Styling</h4></div>
       </div>
-      <p>Links that should be "stand-alone" (on their own line, underlined) appearing as "in-line" text within paragraphs instead.</p>
+      <p>All links should be <strong>blue (#3B85CB) and underlined</strong>. Also flag any links with generic text like "click here" or "here" instead of descriptive text.</p>
     </div>
 
     <div class="issue-card">
@@ -622,14 +635,6 @@ p, li { font-size: 15px; margin-bottom: 8px; }
         <div><h4>Font &amp; Text Size</h4></div>
       </div>
       <p>Text displaying too large or too small compared to the style guide. Checkbox text smaller than page text. Inconsistent heading sizes.</p>
-    </div>
-
-    <div class="issue-card">
-      <div class="card-header">
-        <div class="icon icon-green">📅</div>
-        <div><h4>Calendar Picker Icon</h4></div>
-      </div>
-      <p>The calendar date picker button should use the correct "Action Blue" (#3B85CB). Many pages have it in the wrong shade of blue.</p>
     </div>
 
     <div class="issue-card">
@@ -671,16 +676,30 @@ p, li { font-size: 15px; margin-bottom: 8px; }
   <h2>4. Buttons — What to Look For</h2>
   
   <h3>Buttons in Tables</h3>
-  <p>This is the #1 most common issue we've found. Action buttons inside data tables should always be <strong>Primary blue buttons</strong>, not text links or outline buttons.</p>
+  <p>This is the #1 most common issue we've found. Action buttons inside data tables have a <strong>distinct style</strong> from standard page buttons — they are <strong>pill-shaped</strong> (fully rounded corners) and use the table button blue (#0088D1). Do not confuse them with standard page buttons.</p>
   
+  <div class="example">
+    <div class="example-header">Table Button Styles (from Style Guide)</div>
+    <div class="example-body" style="display: flex; gap: 24px; align-items: flex-start;">
+      <div style="text-align: center;">
+        <span class="btn-table btn-table-primary">Primary</span>
+        <p style="font-size: 11px; color: #777; margin-top: 8px;">height: 37px · corner-radius: 25<br>color: #0088D1 · font: Inter SemiBold 20px<br>text: #FFFFFF</p>
+      </div>
+      <div style="text-align: center;">
+        <span class="btn-table btn-table-disabled">Disabled</span>
+        <p style="font-size: 11px; color: #777; margin-top: 8px;">height: 37px · corner-radius: 25<br>color: #979797 · font: Inter SemiBold 20px<br>text: #D9D9D9</p>
+      </div>
+    </div>
+  </div>
+
   <div class="compare">
     <div class="compare-good">
       <div class="compare-label">✅ Correct</div>
       <table class="table-example">
-        <tr><th>Name</th><th>Status</th><th>Action</th></tr>
-        <tr><td>John Doe</td><td>Active</td><td><span class="btn-example btn-primary" style="padding: 4px 12px; font-size: 12px;">Select</span></td></tr>
+        <tr><th>Name</th><th>Status</th><th style="text-align:center;">Action</th></tr>
+        <tr><td>John Doe</td><td>Active</td><td style="text-align:center;"><span class="btn-table btn-table-primary" style="font-size: 13px; padding: 4px 16px; height: auto;">Select</span></td></tr>
       </table>
-      <p style="font-size: 12px; color: #555;">Button is blue filled (Primary) and centered in the column</p>
+      <p style="font-size: 12px; color: #555;">Pill-shaped button (#0088D1), centered in the column</p>
     </div>
     <div class="compare-bad">
       <div class="compare-label">❌ Incorrect</div>
@@ -690,6 +709,10 @@ p, li { font-size: 15px; margin-bottom: 8px; }
       </table>
       <p style="font-size: 12px; color: #555;">Action is a plain text link instead of a button</p>
     </div>
+  </div>
+
+  <div class="tip">
+    <strong>Key difference:</strong> Table buttons are <em>pill-shaped</em> (border-radius: 25) and use blue #0088D1, while standard page buttons are <em>slightly rounded rectangles</em> (border-radius: 4) and use Action Blue #3B85CB. If you see square-cornered buttons inside a table, that's a bug.
   </div>
 
   <h3>Button Placement</h3>
@@ -706,8 +729,8 @@ p, li { font-size: 15px; margin-bottom: 8px; }
     <div class="compare-bad">
       <div class="compare-label">❌ Incorrect</div>
       <div style="display: flex; gap: 0px;">
-        <span class="btn-example btn-secondary" style="font-size: 12px;">Cancel</span>
-        <span class="btn-example btn-primary" style="font-size: 12px;">Continue</span>
+        <span class="btn-example btn-secondary" style="font-size: 12px; margin: 0; border-right: none; border-radius: 4px 0 0 4px;">Cancel</span>
+        <span class="btn-example btn-primary" style="font-size: 12px; margin: 0; border-radius: 0 4px 4px 0;">Continue</span>
       </div>
       <p style="font-size: 12px; color: #555; margin-top: 4px;">No padding between the buttons</p>
     </div>
@@ -717,44 +740,17 @@ p, li { font-size: 15px; margin-bottom: 8px; }
   <p>Buttons like "Disable Account" or "Delete" should use the <strong>Urgent (red)</strong> button style, not a primary blue button.</p>
 </div>
 
-<!-- SECTION 5: ALERTS -->
-<div class="content page-break" id="alerts">
-  <h2>5. Alerts — Types &amp; When They're Wrong</h2>
-  <p>There are four standard alert types plus homepage/MAX alerts. Each has a specific color and icon. Using the wrong one is a UI bug.</p>
-
-  <div class="alert-example alert-error">
-    <span>🔴</span>
-    <div><strong>Error Alert</strong> — Red background (#F0D5D5). Used when an action failed or there's a blocking problem. Close icon should be <strong>gray</strong>, not blue.</div>
-  </div>
-  <div class="alert-example alert-warning">
-    <span>🟠</span>
-    <div><strong>Warning Alert</strong> — Yellow/orange background (#FFFBF3). Used for caution or advisory messages. Should be yellow — if you see a white or gray warning, flag it.</div>
-  </div>
-  <div class="alert-example alert-success">
-    <span>🟢</span>
-    <div><strong>Success Alert</strong> — Green background (#D4EDDA). Used for confirmations. Should be left-aligned above the form container. If it's a toast/popup, flag it.</div>
-  </div>
-  <div class="alert-example alert-info">
-    <span>🔵</span>
-    <div><strong>Informational Alert (Notes)</strong> — Blue background (#F0F7FE). Used for helpful information, tips, and notes on pages. The info icon should be Action Blue (#3B85CB).</div>
-  </div>
-
-  <div class="tip">
-    <strong>Common alert issue:</strong> The header text inside MAX-style alerts (those with a dark header bar) is often too large. The close "X" icon in alerts should be <strong>gray</strong>, not the blue action color. These two issues have been flagged on dozens of pages.
-  </div>
-</div>
-
-<!-- SECTION 6: TABLES -->
+<!-- SECTION 5: TABLES -->
 <div class="content page-break" id="tables">
-  <h2>6. Tables — Common Problems</h2>
+  <h2>5. Tables — Common Problems</h2>
 
   <h3>What Correct Tables Look Like</h3>
   <p>Tables should have a dark blue (#022F5F) header row, light alternating row backgrounds, and properly centered content where appropriate. Download/action icons and buttons in tables need to be centered in their columns.</p>
   
   <table class="table-example" style="max-width: 600px;">
     <tr><th>Vehicle</th><th>Plate</th><th>Expiration</th><th style="text-align: center;">Action</th></tr>
-    <tr><td>2020 Honda Civic</td><td>ABC1234</td><td>12/2026</td><td style="text-align: center;"><span class="btn-example btn-primary" style="padding: 4px 12px; font-size: 12px;">Renew</span></td></tr>
-    <tr><td>2019 Ford F-150</td><td>XYZ5678</td><td>06/2026</td><td style="text-align: center;"><span class="btn-example btn-primary" style="padding: 4px 12px; font-size: 12px;">Renew</span></td></tr>
+    <tr><td>2020 Honda Civic</td><td>ABC1234</td><td>12/2026</td><td style="text-align: center;"><span class="btn-table btn-table-primary" style="padding: 4px 16px; font-size: 12px; height: auto;">Renew</span></td></tr>
+    <tr><td>2019 Ford F-150</td><td>XYZ5678</td><td>06/2026</td><td style="text-align: center;"><span class="btn-table btn-table-primary" style="padding: 4px 16px; font-size: 12px; height: auto;">Renew</span></td></tr>
   </table>
 
   <h3>Things to Flag in Tables</h3>
@@ -768,16 +764,15 @@ p, li { font-size: 15px; margin-bottom: 8px; }
   </ul>
 </div>
 
-<!-- SECTION 7: FORMS -->
+<!-- SECTION 6: FORMS -->
 <div class="content page-break" id="forms">
-  <h2>7. Forms, Text Fields &amp; Spacing</h2>
+  <h2>6. Forms, Text Fields &amp; Spacing</h2>
 
   <h3>Form Containers</h3>
   <p>Form containers are the white, bordered boxes that group related form fields. The design system specifies exactly when they should and shouldn't be used. If you see a form sitting directly on the page background without a container (or one with a container that looks unnecessary), note it.</p>
 
   <h3>Text Field Issues</h3>
   <ul>
-    <li><strong>Placeholder text</strong>: Empty text fields should have grayed-out placeholder text (e.g., "mm/dd/yyyy" for dates)</li>
     <li><strong>Dropdown defaults</strong>: Placeholder text in unselected dropdowns should be grayed out</li>
     <li><strong>Field sizes</strong>: Email and phone fields should be properly sized even when empty</li>
     <li><strong>Radio button text</strong>: When a radio button is selected, the label text should stay the same color — it should not change</li>
@@ -790,26 +785,49 @@ p, li { font-size: 15px; margin-bottom: 8px; }
   </div>
 </div>
 
-<!-- SECTION 8: LINKS & ICONS -->
+<!-- SECTION 7: LINKS & ICONS -->
 <div class="content page-break" id="links-icons">
-  <h2>8. Links &amp; Icons</h2>
+  <h2>7. Links &amp; Icons</h2>
 
-  <h3>Stand-Alone vs In-Line Links</h3>
-  <p>The style guide distinguishes between two link types. Getting this wrong has been a recurring issue.</p>
+  <h3>Link Styling</h3>
+  <p>Every link on the site should meet two simple criteria: it must be <strong>blue</strong> (Action Blue #3B85CB) and <strong>underlined</strong>. If you see a link that is missing its underline or displaying in the wrong color, flag it.</p>
   
   <div class="compare">
     <div class="compare-good">
-      <div class="compare-label">Stand-alone Link</div>
-      <p style="font-size: 14px;"><a href="#" style="color: var(--action-blue); text-decoration: underline;">Change Your Address →</a></p>
-      <p style="font-size: 11px; color: #777;">Appears on its own line, underlined, with clear visual separation</p>
+      <div class="compare-label">✅ Correct</div>
+      <p style="font-size: 14px;">View your <a href="#" style="color: var(--action-blue); text-decoration: underline;">Vehicle Registration Details</a></p>
+      <p style="font-size: 14px;"><a href="#" style="color: var(--action-blue); text-decoration: underline;">How to Transfer a Title Online</a></p>
+      <p style="font-size: 11px; color: #777;">Blue text with underline — clearly identifiable as a link</p>
     </div>
     <div class="compare-bad">
-      <div class="compare-label">In-Line Link (within text)</div>
-      <p style="font-size: 14px;">Please visit <a href="#" style="color: var(--action-blue);">our FAQ page</a> for more details about this service.</p>
-      <p style="font-size: 11px; color: #777;">Embedded within a paragraph or sentence</p>
+      <div class="compare-label">❌ Incorrect</div>
+      <p style="font-size: 14px;">View your <a href="#" style="color: var(--action-blue); text-decoration: none;">Vehicle Registration Details</a></p>
+      <p style="font-size: 14px;"><a href="#" style="color: #333; text-decoration: underline;">How to Transfer a Title Online</a></p>
+      <p style="font-size: 11px; color: #777;">Missing underline, or link is not blue</p>
     </div>
   </div>
-  <p>If you see a link like "Read More", "Forgot Password?", or "How to Transfer a Title Online" appearing inline within a sentence when it should have its own line and space — flag it.</p>
+
+  <h3>Avoid "Click Here" Link Text</h3>
+  <p>Links should use <strong>descriptive text</strong> that tells the user where the link goes. Generic text like "click here", "here", or "learn more" on its own is bad practice. If you see it, flag it.</p>
+
+  <div class="compare">
+    <div class="compare-good">
+      <div class="compare-label">✅ Correct</div>
+      <p style="font-size: 14px;">Review the <a href="#" style="color: var(--action-blue); text-decoration: underline;">Level 2 and 3 Inspections FAQ</a> for details.</p>
+      <p style="font-size: 14px;"><a href="#" style="color: var(--action-blue); text-decoration: underline;">Change Your Mailing Address</a></p>
+      <p style="font-size: 11px; color: #777;">Link text describes the destination or action</p>
+    </div>
+    <div class="compare-bad">
+      <div class="compare-label">❌ Flag This</div>
+      <p style="font-size: 14px;">To learn about inspections, <a href="#" style="color: var(--action-blue); text-decoration: underline;">click here</a>.</p>
+      <p style="font-size: 14px;">Change your address <a href="#" style="color: var(--action-blue); text-decoration: underline;">here</a>.</p>
+      <p style="font-size: 11px; color: #777;">"Click here" and "here" don't describe where the link goes</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>Quick test:</strong> Read just the link text by itself. If it makes sense on its own (e.g., "Level 2 and 3 Inspections FAQ"), it's good. If it says nothing useful without the surrounding sentence (e.g., "click here", "here", "this page"), flag it.
+  </div>
 
   <h3>Icon Checks</h3>
   <ul>
@@ -823,7 +841,28 @@ p, li { font-size: 15px; margin-bottom: 8px; }
 <!-- SECTION 9: MOBILE -->
 <div class="content page-break" id="mobile">
   <h2>9. Mobile-Specific Issues</h2>
-  <p>If you are testing on mobile (or a mobile viewport), pay extra attention to these patterns:</p>
+  
+  <h3>How to Test Mobile View on Your PC</h3>
+  <p>You don't need a phone — Chrome has a built-in tool to simulate mobile screens right on your desktop.</p>
+
+  <div class="example">
+    <div class="example-header">Opening Chrome DevTools Responsive View</div>
+    <div class="example-body">
+      <p><strong>Step 1:</strong> Open the page you want to test in Google Chrome.</p>
+      <p><strong>Step 2:</strong> Press <strong>F12</strong> on your keyboard (or <strong>Ctrl + Shift + I</strong>). This opens the Developer Tools panel on the right side of your screen.</p>
+      <p><strong>Step 3:</strong> Click the <strong>device toggle icon</strong> in the top-left corner of the DevTools panel — it looks like a small phone in front of a tablet (📱💻). You can also press <strong>Ctrl + Shift + M</strong> as a shortcut.</p>
+      <p><strong>Step 4:</strong> The page will now display in a mobile viewport. Use the dropdown at the top to select a device like <strong>"iPhone 14 Pro"</strong> or <strong>"Samsung Galaxy S20"</strong>, or choose <strong>"Responsive"</strong> and drag the edges to test different widths.</p>
+      <p><strong>Step 5:</strong> Refresh the page (<strong>F5</strong>) after switching to mobile view to make sure the page loads correctly in the new viewport size.</p>
+      <p><strong>Step 6:</strong> When you're done, click the device toggle icon again (or press <strong>Ctrl + Shift + M</strong>) to return to desktop view.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Test at least two sizes — a phone (around 375px wide) and a tablet (around 768px wide). Many layout issues only appear at specific breakpoints. If you don't see the device toolbar dropdown, make sure you clicked the correct icon — it's the very first icon in the DevTools top bar.
+  </div>
+
+  <h3>What to Look For on Mobile</h3>
+  <p>Once you're in responsive view, pay extra attention to these patterns:</p>
   <ul>
     <li><strong>Button stacking</strong>: On narrow screens, buttons should stack vertically with the Primary button on top</li>
     <li><strong>Button widths</strong>: Stacked buttons should be the same width</li>
@@ -867,8 +906,8 @@ p, li { font-size: 15px; margin-bottom: 8px; }
 
   <h3>Top Issues Found in Individual Portal</h3>
   <ul>
-    <li><strong>Renew Registration (all flows)</strong>: "Renew Now" button color should be #A91313. Dividers should only appear between vehicle cards, not on the outside edges. Alerts should be "informational" not "success" type. "Read More" should be a stand-alone link.</li>
-    <li><strong>Checkout process</strong>: Review Items title breaks up table rows. Trash icon not centered with line through it. Download icons not centered. Organ/Tissue Donor link should be stand-alone.</li>
+    <li><strong>Renew Registration (all flows)</strong>: "Renew Now" button color should be #A91313. Dividers should only appear between vehicle cards, not on the outside edges. Alerts should be "informational" not "success" type. Verify "Read More" link is blue and underlined.</li>
+    <li><strong>Checkout process</strong>: Review Items title breaks up table rows. Trash icon not centered with line through it. Download icons not centered. Verify Organ/Tissue Donor link is blue and underlined.</li>
     <li><strong>Manage Payment Accounts</strong>: "Primary" account type tag should be an oval pill with Title Case. "Add Account" button missing blue outline.</li>
     <li><strong>Fleet Management</strong>: Missing outline around buttons attached to table. Filter History button not connected to table.</li>
     <li><strong>Title Tab pages</strong>: Buttons in table should be primary blue. "How to Transfer a Title Online" should link to another page. Video not loading on some screens.</li>
@@ -917,7 +956,7 @@ p, li { font-size: 15px; margin-bottom: 8px; }
 
   <h3>Top Issues Found in Business Suites</h3>
   <ul>
-    <li><strong>Dealer Services (global)</strong>: Calendar picker button wrong shade of blue across the platform — should match Action Blue (#3B85CB). Form containers need to be removed from many pages (Duplicate Title, Insurance Verification, Void TRP, etc.).</li>
+    <li><strong>Dealer Services (global)</strong>: Form containers need to be removed from many pages (Duplicate Title, Insurance Verification, Void TRP, etc.).</li>
     <li><strong>Financial Services</strong>: Action column table buttons should be primary. Note styling needs updating. Release ELT Lien has no padding between buttons.</li>
     <li><strong>Abandoned Vehicle Services</strong>: Alert header text too large and close icon should be gray (found across multiple pages). Padding needed around search icon. Tables should be removed from form containers. Checkboxes should be centered in table columns.</li>
     <li><strong>Mobile Home</strong>: Error icon overlaps with date. Close icon should be centered in column. Download button missing text next to icon. Radio buttons too large compared to font size.</li>
@@ -945,7 +984,7 @@ p, li { font-size: 15px; margin-bottom: 8px; }
 
   <h3>Button Checks</h3>
   <ul class="checklist">
-    <li>Table action buttons are Primary (blue filled), not text links</li>
+    <li>Table action buttons are pill-shaped (rounded) primary blue (#0088D1), not text links or square buttons</li>
     <li>Primary button is on the right, Secondary on the left</li>
     <li>Buttons have proper spacing between them (no touching)</li>
     <li>Disabled buttons are gray when fields aren't filled</li>
@@ -965,16 +1004,15 @@ p, li { font-size: 15px; margin-bottom: 8px; }
     <li>Icons and buttons are centered in their table columns</li>
     <li>Download buttons have text labels next to the icon</li>
     <li>Form containers are used consistently (present where needed, absent where not)</li>
-    <li>Placeholder text in empty fields is visible and grayed out</li>
     <li>Dropdown arrow has proper padding on the right side</li>
   </ul>
 
   <h3>Typography &amp; Links</h3>
   <ul class="checklist">
     <li>Font sizes are consistent on the page (no random size changes)</li>
-    <li>Important links are stand-alone (own line), not buried in paragraphs</li>
+    <li>All links are blue (#3B85CB) and underlined</li>
+    <li>No links use generic text like "click here" or "here"</li>
     <li>Dividers only appear between items, not on outer edges</li>
-    <li>Calendar picker icons are the correct blue (#3B85CB)</li>
     <li>No icons showing as text descriptions (icon font loaded correctly)</li>
   </ul>
 
